@@ -33,10 +33,11 @@
     {"name": "Drayson Jaffee", "raised": 30, "eyebrows": false},
     {"name": "Eli Stein", "raised": 3, "eyebrows": false},
     {"name": "Jake Maynor", "raised": 40, "eyebrows": false},
-    {"name": "Nick Heise", "raised": 0, "eyebrows": false},
     {"name": "Jack Gehring", "raised": 0, "eyebrows": false},
     {"name": "Marco Hartano", "raised": 0, "eyebrows": false},
     {"name": "Joseph Woldemichael", "raised": 0, "eyebrows": false},
-    {"name": "Darius Conconi", "raised": 0, "eyebrows": true}
+    {"name": "Darius Conconi", "raised": 0, "eyebrows": true},
+    {"name": "Lucas Huiner", "raised": 0, "eyebrows": false},
+    {"name": "Aaron Butifoker (President)", "raised": 0, "eyebrows": false}
   ]
 }
