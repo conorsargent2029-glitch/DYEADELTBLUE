@@ -23,7 +23,7 @@
     {"name": "John-Henry Larson", "raised": 0, "eyebrows": false},
     {"name": "Nathan Riesenburger", "raised": 10, "eyebrows": false},
     {"name": "Conor Scheidt", "raised": 0, "eyebrows": false},
-    {"name": "Ben Doolittle", "raised": 65, "eyebrows": true},
+    {"name": "Ben Doolittle", "raised": 100, "eyebrows": true},
     {"name": "Elliot Yoder", "raised": 0, "eyebrows": false},
     {"name": "Kaden Ellini", "raised": 30, "eyebrows": true},
     {"name": "Noah Hirokawa", "raised": 0, "eyebrows": false},
@@ -37,7 +37,7 @@
     {"name": "Marco Hartano", "raised": 0, "eyebrows": false},
     {"name": "Joseph Woldemichael", "raised": 0, "eyebrows": false},
     {"name": "Darius Conconi", "raised": 0, "eyebrows": true},
-    {"name": "Lucas Huiner", "raised": 0, "eyebrows": false},
+    {"name": "Lucas Huiner", "raised": 30, "eyebrows": false},
     {"name": "Aaron Butifoker (President)", "raised": 0, "eyebrows": false}
   ]
 }
