@@ -65,6 +65,11 @@ h2{margin:0;font-family:var(--display);font-size:28px;font-weight:800;}
 .updated{font-size:13px;color:var(--mist);}
 @media (max-width:520px){.stats{grid-template-columns:1fr 1fr 1fr;}.stat b{font-size:24px;}}
 @media (prefers-reduced-motion:no-preference){.bar > span,.mini > span{transition:width .4s ease;}}
+.match2x{display:flex;align-items:center;gap:14px;margin-top:18px;background:#FDB95B;color:#1a1f6b;border-radius:999px;padding:10px 20px 10px 10px;text-align:left;}
+.match2x .x2{flex:none;width:48px;height:48px;border-radius:50%;background:#1a1f6b;color:#FDB95B;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.match2x b{display:block;font-size:20px;line-height:1.1;}
+.match2x span:not(.x2){font-size:14px;}
+.m2x{display:block;font-family:inherit;font-size:12px;font-weight:700;color:#C2410C;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -92,24 +97,26 @@ h2{margin:0;font-family:var(--display);font-size:28px;font-weight:800;}
     var blue=s.delts.filter(function(d){return d.raised>=HAIR;}).length;
     var brows=s.delts.filter(function(d){return d.eyebrows&&d.raised>=BROW;}).length;
     var browsN=s.delts.filter(function(d){return d.eyebrows;}).length;
-    var list=s.delts.map(function(d,i){return {name:d.name,raised:Number(d.raised)||0,eyebrows:!!d.eyebrows,i:i};})
+    var list=s.delts.map(function(d,i){return {name:d.name,raised:Number(d.raised)||0,matched:Number(d.matched)||0,eyebrows:!!d.eyebrows,i:i};})
       .sort(function(a,b){return b.raised-a.raised||a.i-b.i;});
     var rows=list.length?list.map(function(d,k){
       var t=tier(d.raised,d.eyebrows), cap=d.eyebrows?BROW:HAIR, mark=(HAIR/BROW*100), w=Math.min(100,d.raised/cap*100);
       return '<div class="row"><div class="rank">'+(k+1)+'</div><div class="name">'+esc(d.name)+(d.eyebrows?' <span class="brow">eyebrows on the line</span>':'')+'</div>'+
-        '<div class="amt">'+money(d.raised)+'</div>'+
+        '<div class="amt">'+money(d.raised)+(d.matched?'<span class="m2x">incl. '+money(d.matched)+' 2X match</span>':'')+'</div>'+
         '<div class="track"><div class="mini'+(d.eyebrows?'':' short')+'" aria-hidden="true"'+(d.eyebrows?'':' style="flex:0 1 '+mark+'%"')+'><span style="width:'+w+'%"></span>'+(d.eyebrows?'<i style="left:'+mark+'%"></i>':'')+'</div>'+
         '<span class="pill p'+t+'">'+LABEL[t]+'</span></div>'+
         '<div class="next">'+esc(nextText(d.raised,d.eyebrows))+'</div></div>';
     }).join(''):'<div class="empty">No Delts on the board yet. Check back soon.</div>';
     var info=[];
+    var matched=s.delts.reduce(function(a,d){return a+(Number(d.matched)||0);},0);
+    var matchBanner=s.match?'<div class="match2x"><span class="x2">2X</span><div><b>Every $1 = $2 right now</b><span>Your donation counts double toward your Delt\u2019s goal.</span></div></div>':'';
     var venmoTop=s.venmo?'<div class="venmo-top"><div class="updated">Donate on Venmo, his name in the note</div><div class="venmo">@'+esc(s.venmo.replace(/^@/,''))+'</div></div>':'';
     if(s.closes) info.push('<div><div class="updated">Donations close</div><b>'+esc(s.closes)+'</b></div>');
     if(s.location) info.push('<div><div class="updated">Dye day</div><b>'+esc(s.location)+'</b></div>');
     return '<header><p class="eyebrow">Delta Tau Delta · Beta Pi × Breakthrough T1D</p>'+
       '<h1>Dye a Delt Blue.</h1>'+
-      '<div class="tiers"><span class="tier"><b>'+money(HAIR)+'</b> blue hair for a week</span><span class="tier"><b>'+money(BROW)+'</b> blue eyebrows too ('+browsN+' brave Delts)</span></div>'+venmoTop+'</header>'+
-      '<section class="card" aria-label="Chapter total"><div class="total-row"><div><div class="big">'+money(total)+'</div><div class="of">raised of '+money(goal)+' chapter goal</div></div>'+
+      '<div class="tiers"><span class="tier"><b>'+money(HAIR)+'</b> blue hair for a week</span><span class="tier"><b>'+money(BROW)+'</b> blue eyebrows too ('+browsN+' brave Delts)</span></div>'+matchBanner+venmoTop+'</header>'+
+      '<section class="card" aria-label="Chapter total"><div class="total-row"><div><div class="big">'+money(total)+'</div><div class="of">raised of '+money(goal)+' chapter goal'+(matched?' \u00b7 includes '+money(matched)+' from the 2X match':'')+'</div></div>'+
       '<div class="of">'+Math.round(pct)+'%</div></div>'+
       '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+total+'"><span style="width:'+pct+'%"></span></div>'+
       '<div class="stats"><div class="stat"><b>'+blue+'</b><span>Delts gone blue</span></div><div class="stat"><b>'+brows+'</b><span>eyebrows too</span></div><div class="stat"><b>'+s.delts.length+'</b><span>Delts in</span></div></div></section>'+
