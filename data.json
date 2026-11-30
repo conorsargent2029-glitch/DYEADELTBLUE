@@ -33,7 +33,7 @@
     {"name": "Leo Zupko", "raised": 0, "eyebrows": false},
     {"name": "Drayson Jaffee", "raised": 30, "eyebrows": false},
     {"name": "Eli Stein", "raised": 3, "eyebrows": false},
-    {"name": "Jake Maynor", "raised": 110, "eyebrows": false},
+    {"name": "Jake Maynor", "raised": 110, "eyebrows": true},
     {"name": "Jack Gehring", "raised": 0, "eyebrows": false},
     {"name": "Marco Hartano", "raised": 0, "eyebrows": false},
     {"name": "Joseph Woldemichael", "raised": 0, "eyebrows": false},
