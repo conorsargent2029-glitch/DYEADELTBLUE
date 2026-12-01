@@ -17,7 +17,7 @@
     {"name": "Conor Sargent", "raised": 10, "eyebrows": false},
     {"name": "Diego Boord", "raised": 100, "eyebrows": true, "matched": 45},
     {"name": "Rivan Nath", "raised": 30, "eyebrows": false},
-    {"name": "Noah Gordon", "raised": 30, "eyebrows": false, "matched": 15},
+    {"name": "Noah Gordon", "raised": 40, "eyebrows": false, "matched": 20},
     {"name": "Evan Perazzo", "raised": 0, "eyebrows": false},
     {"name": "Alex Kim", "raised": 0, "eyebrows": false},
     {"name": "Jack Murdock", "raised": 10, "eyebrows": false, "matched": 5},
@@ -37,7 +37,7 @@
     {"name": "Jack Gehring", "raised": 0, "eyebrows": false},
     {"name": "Marco Hartano", "raised": 0, "eyebrows": false},
     {"name": "Joseph Woldemichael", "raised": 0, "eyebrows": false},
-    {"name": "Darius Conconi", "raised": 0, "eyebrows": true},
+    {"name": "Darius Conconi", "raised": 30, "eyebrows": true, "matched": 15},
     {"name": "Lucas Huiner", "raised": 30, "eyebrows": false},
     {"name": "Aaron Butifoker (President)", "raised": 30, "eyebrows": false, "matched": 15}
   ]
