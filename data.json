@@ -39,6 +39,6 @@
     {"name": "Joseph Woldemichael", "raised": 0, "eyebrows": false},
     {"name": "Darius Conconi", "raised": 0, "eyebrows": true},
     {"name": "Lucas Huiner", "raised": 30, "eyebrows": false},
-    {"name": "Aaron Butifoker (President)", "raised": 0, "eyebrows": false}
+    {"name": "Aaron Butifoker (President)", "raised": 30, "eyebrows": false, "matched": 15}
   ]
 }
